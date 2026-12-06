@@ -452,3 +452,9 @@ nav a:not(.btn)::after,.eyebrow span,.section-eyebrow::before{background:var(--y
 .svc{border-top:0;box-shadow:inset 0 5px 0 0 var(--yellow)}
 .svc:hover{box-shadow:inset 0 5px 0 0 var(--yellow),0 24px 44px -22px rgba(248,186,70,.6)}
 .card:hover{border-color:#f5d860;box-shadow:0 22px 40px -20px rgba(248,186,70,.55)}
+
+/* Process: show the whole box mockup. The side bars continue the photo's own background
+   (left edge = yellow-to-amber fade, right edge = flat yellow) so the image blends in. */
+.proc-show figure.fit-mockup{border-color:transparent;background:linear-gradient(90deg,transparent 50%,#fff701 50%),linear-gradient(180deg,#fff241 0%,#feee40 25%,#fde140 50%,#f4c63d 75%,#f9b240 100%)}
+.proc-show figure.fit-mockup img{object-fit:contain}
+.proc-show figure.fit-mockup:hover img{transform:none}
