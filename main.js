@@ -115,59 +115,6 @@
     });
   });
 
-  /* ===== Modal ===== */
-  var modal = $('#modal'), box = $('.box', modal), gal = $('#gal'), last = null;
-
-  function emptyMessage() {
-    if (!gal.children.length) gal.innerHTML = '<p class="muted">Projects for this category are coming soon.</p>';
-  }
-
-  function show(title, desc, list, single, from) {
-    last = from;
-    $('#mTitle').textContent = title;
-    $('#mDesc').textContent = desc;
-    box.classList.toggle('single', !!single);
-    gal.innerHTML = '';
-    var seen = {};
-
-    if (!list || !list.length) {
-      emptyMessage();
-    } else {
-      list.forEach(function (item, i) {
-        var alts = Array.isArray(item) ? item : [item], k = 0;
-        var a = document.createElement('a');
-        a.target = '_blank'; a.rel = 'noopener';
-        var im = document.createElement('img');
-        im.alt = title + ' ' + (i + 1);
-        im.onload = function () {
-          var key = alts[k];
-          if (seen[key]) { a.remove(); emptyMessage(); } else { seen[key] = true; }
-        };
-        im.onerror = function () {
-          k++;
-          if (k < alts.length) { a.href = alts[k]; im.src = alts[k]; }
-          else { a.remove(); emptyMessage(); }
-        };
-        a.href = alts[0];
-        im.src = alts[0];
-        a.appendChild(im);
-        gal.appendChild(a);
-      });
-    }
-
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    $('.x', modal).focus();
-  }
-
-  function closeModal() {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (last && last.focus) last.focus();
-  }
-
   /* Industry cards open the products page filtered to that category */
   $$('.card').forEach(function (c) {
     c.addEventListener('click', function () {
@@ -175,19 +122,15 @@
     });
   });
 
-  $$('.work figure').forEach(function (f) {
-    f.tabIndex = 0;
-    function open() {
-      var im = $('img', f);
-      show($('figcaption', f).textContent, 'Selected packaging project.', [im.getAttribute('src')], true, f);
-    }
-    f.addEventListener('click', open);
-    f.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
-  });
-
-  $$('[data-close]').forEach(function (c) { c.addEventListener('click', closeModal); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  /* Selected work: each product opens its case study in the floating window.
+     The link to the Products page stays as a fallback if scripts don't load. */
+  $$('.shelf .wk').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var m = /[?&]p=([a-z0-9-]+)/.exec(a.getAttribute('href'));
+      if (!m || !window.Cases) return;
+      e.preventDefault();
+      window.Cases.open(m[1], a);
+    });
   });
 
 })();
