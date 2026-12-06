@@ -52,7 +52,9 @@
     img.src = p.cover;
     if (p.coverPos) img.style.objectPosition = p.coverPos;
     img.alt = p.brand + ' ' + p.name + ' packaging';
-    $('.p-views', a).textContent = p.cs ? 'Case study' : p.images.length + (p.images.length === 1 ? ' view' : ' views');
+    var badge = $('.p-views', a);
+    if (p.cs) { a.classList.add('is-cs'); badge.classList.add('cs-badge'); badge.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z"/></svg>Case study'; }
+    else badge.textContent = p.images.length + (p.images.length === 1 ? ' view' : ' views');
     $('.p-cat', a).textContent = p.cats.map(function (c) { return catName[c]; }).join(' · ');
     $('h3', a).textContent = p.name;
     $('.p-brand', a).textContent = p.brand + ' · ' + p.type;
@@ -113,4 +115,40 @@
   setCat(m ? m[1] : 'all', false);
   var pm = /[?&]p=([a-z0-9-]+)/.exec(location.search);
   if (pm) openPreview(pm[1]);
+
+  /* ===== More designs: a grid of extra packaging designs, each opens in a simple lightbox.
+     Add more by dropping 1600px JPGs into assets/more and listing them here. */
+  var MORE = [
+    'assets/more/design-01.jpg', 'assets/more/design-02.jpg', 'assets/more/design-03.jpg',
+    'assets/more/design-04.jpg', 'assets/more/design-05.jpg'
+  ];
+  var moreGrid = $('#moreGrid'), lb = $('#lb'), lbImg = $('img', lb), lbN = $('.lb-n', lb), lbAt = 0, lbFrom = null;
+  MORE.forEach(function (src, i) {
+    var li = document.createElement('li');
+    li.style.setProperty('--d', (i % 2) * 0.08 + 's');
+    li.innerHTML = '<button type="button" aria-label="View design ' + (i + 1) + '"><img loading="lazy" alt=""></button>';
+    $('img', li).src = src;
+    $('button', li).addEventListener('click', function () { lbFrom = this; showLb(i); });
+    moreGrid.appendChild(li);
+  });
+  function showLb(i) {
+    lbAt = (i + MORE.length) % MORE.length;
+    lbImg.src = MORE[lbAt];
+    lbN.textContent = (lbAt + 1) + ' / ' + MORE.length;
+    if (lb.hidden) { lb.hidden = false; document.body.style.overflow = 'hidden'; $('.lb-x', lb).focus(); }
+  }
+  function hideLb() {
+    lb.hidden = true; document.body.style.overflow = '';
+    if (lbFrom) lbFrom.focus();
+  }
+  $('.lb-x', lb).addEventListener('click', hideLb);
+  $('.lb-prev', lb).addEventListener('click', function () { showLb(lbAt - 1); });
+  $('.lb-next', lb).addEventListener('click', function () { showLb(lbAt + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) hideLb(); });
+  addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') hideLb();
+    else if (e.key === 'ArrowLeft') showLb(lbAt - 1);
+    else if (e.key === 'ArrowRight') showLb(lbAt + 1);
+  });
 })();

@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612062230">
-<link rel="stylesheet" href="cases.css?v=202612062230">
-<link rel="stylesheet" href="products.css?v=202612062230">
+<link rel="stylesheet" href="style.css?v=202612070010">
+<link rel="stylesheet" href="cases.css?v=202612070010">
+<link rel="stylesheet" href="products.css?v=202612070010">
 </head>
 <body class="products-page">
 
@@ -39,8 +39,21 @@
     </div>
   </section>
 
-  <section class="p-list">
+  <section class="p-list" id="case-studies">
     <div class="wrap">
+      <div class="feat-head">
+        <div class="section-head">
+          <p class="section-eyebrow">Featured case studies</p>
+          <h2>Full brand stories, <span>draft to shelf.</span></h2>
+          <p class="section-subtitle">These projects go deeper than a single mockup. Open one to see the full process and the finished pack.</p>
+        </div>
+        <ol class="cs-path" aria-label="What each case study includes">
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></i><b>Draft</b></li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></i><b>Dieline</b></li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></i><b>3D mockup</b></li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></i><b>Brand system</b></li>
+        </ol>
+      </div>
       <div class="toolbar">
         <div class="chips" id="chips" role="tablist" aria-label="Filter by category"></div>
         <div class="tools">
@@ -73,6 +86,13 @@
     </div>
   </section>
 
+  <section class="p-more" id="more">
+    <div class="wrap">
+      <div class="section-head"><p class="section-eyebrow">More work</p><h2>More packaging designs.</h2><p class="section-subtitle">A wider look at boxes, pouches and labels. Tap any design to see it larger.</p></div>
+      <ul class="more-grid" id="moreGrid"></ul>
+    </div>
+  </section>
+
   <section class="p-includes">
     <div class="wrap">
       <div class="section-head"><p class="section-eyebrow">What every project includes</p><h2>From draft to print-ready.</h2></div>
@@ -88,10 +108,17 @@
 </main>
 
 <footer><div class="wrap"><span>© 2026 Roshan — Packaging &amp; Label Designer</span></div></footer>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Design preview">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous design">&larr;</button>
+  <img alt="">
+  <button class="lb-nav lb-next" type="button" aria-label="Next design">&rarr;</button>
+  <span class="lb-n" aria-live="polite"></span>
+</div>
 <a href="#" id="totop" aria-label="Back to top">↑</a>
 
 
-<script src="cases.js?v=202612062230"></script>
-<script src="products.js?v=202612062230"></script>
+<script src="cases.js?v=202612070010"></script>
+<script src="products.js?v=202612070010"></script>
 </body>
 </html>
