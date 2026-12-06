@@ -7,7 +7,7 @@
 
   /* ===== Categories (keys match the industry cards on the home page) ===== */
   var CATEGORIES = [
-    { key: 'all', name: 'All products' },
+    { key: 'all', name: 'All projects' },
     { key: 'cosmetics', name: 'Cosmetics' },
     { key: 'baby', name: 'Baby Products' },
     { key: 'electronics', name: 'Electronics' },
@@ -159,7 +159,7 @@
         '<h2 class="sr-only" id="pvTitle"></h2>' +
         '<article class="cs" id="cs"></article>' +
         '<div class="cs-meta"><p class="pv-cat" id="pvCat"></p><p class="cs-pack" id="pvType"></p><ul class="tags" id="pvTags"></ul></div>' +
-        '<div class="pv-nav"><button id="pvPrev" type="button">← Previous product</button><button id="pvNext" type="button">Next product →</button></div>' +
+        '<div class="pv-nav"><button id="pvPrev" type="button">← Previous project</button><button id="pvNext" type="button">Next project →</button></div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(pv);

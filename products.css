@@ -119,9 +119,8 @@
 .more-grid li{animation:pIn .6s var(--out) both;animation-delay:var(--d,0s)}
 /* odd count: the first design spans the full row as a feature */
 .more-grid li:first-child:nth-last-child(odd){grid-column:1/-1}
-.more-grid li:first-child:nth-last-child(odd) button{aspect-ratio:5/2}
-.more-grid button{display:block;width:100%;aspect-ratio:2/1;padding:0;border:1px solid #e4e5dc;border-radius:14px;overflow:hidden;background:#f4f2ea;cursor:zoom-in;transition:border-color .3s,box-shadow .3s,transform .3s}
-.more-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--out)}
+.more-grid button{display:block;width:100%;aspect-ratio:5/3;padding:0;border:1px solid #e4e5dc;border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .3s,box-shadow .3s,transform .3s}
+.more-grid img{width:100%;height:100%;object-fit:contain;transition:transform .8s var(--out)}
 .more-grid button:hover{transform:translateY(-3px);border-color:#d6d6bd;box-shadow:0 14px 32px -18px rgba(30,34,18,.25)}
 .more-grid button:hover img{transform:scale(1.05)}
 .more-grid button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -135,7 +134,7 @@
 .lb-next{right:16px;top:50%;margin-top:-23px}
 .lb-n{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;color:#fff;opacity:.8}
 @media(max-width:1000px){.more-grid{gap:12px}}
-@media(max-width:700px){.more-grid{grid-template-columns:1fr;gap:12px}.more-grid button,.more-grid li:first-child:nth-last-child(odd) button{aspect-ratio:16/10}.lb{padding:64px 12px}.lb-prev,.lb-next{top:auto;bottom:12px;margin:0}.lb-n{bottom:26px}}
+@media(max-width:700px){.more-grid{grid-template-columns:1fr;gap:12px}.lb{padding:64px 12px}.lb-prev,.lb-next{top:auto;bottom:12px;margin:0}.lb-n{bottom:26px}}
 @media(prefers-reduced-motion:reduce){.more-grid li{animation:none}.more-grid button,.more-grid img{transition:none}}
 
 /* ===== Featured case studies: a dark band so they stand apart from More work ===== */

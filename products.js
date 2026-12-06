@@ -47,7 +47,7 @@
     a.innerHTML =
       '<button class="p-media" type="button"><img loading="lazy" alt=""><span class="p-views"></span><span class="p-open">Preview</span></button>' +
       '<div class="p-body"><p class="p-cat"></p><h3></h3><p class="p-brand"></p><ul class="tags"></ul>' +
-      '<button class="p-link" type="button">Preview product <span aria-hidden="true">→</span></button></div>';
+      '<button class="p-link" type="button">Preview project <span aria-hidden="true">→</span></button></div>';
     var img = $('img', a);
     img.src = p.cover;
     if (p.coverPos) img.style.objectPosition = p.coverPos;
@@ -84,7 +84,7 @@
     visible.forEach(function (p, i) { grid.appendChild(card(p, i)); });
     $('#empty').hidden = visible.length > 0;
     var where = state.cat === 'all' ? '' : ' in ' + catName[state.cat];
-    $('#count').textContent = 'Showing ' + visible.length + ' of ' + PRODUCTS.length + ' products' + where + (q ? ' matching “' + state.q.trim() + '”' : '');
+    $('#count').textContent = 'Showing ' + visible.length + ' of ' + PRODUCTS.length + ' projects' + where + (q ? ' matching “' + state.q.trim() + '”' : '');
   }
 
   $('#q').addEventListener('input', function () { state.q = this.value; render(); });
