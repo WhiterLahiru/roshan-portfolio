@@ -131,6 +131,18 @@
       e.preventDefault();
       window.Cases.open(m[1], a);
     });
+    /* the cut-out packaging tilts toward the pointer (desktop only) */
+    var pop = $('.wk-pop', a);
+    if (!pop || !fine || calm) return;
+    a.addEventListener('mousemove', function (e) {
+      var r = a.getBoundingClientRect(),
+          x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      pop.style.setProperty('--ry', (x * 18).toFixed(2) + 'deg');
+      pop.style.setProperty('--rx', (-y * 14).toFixed(2) + 'deg');
+    });
+    a.addEventListener('mouseleave', function () {
+      pop.style.removeProperty('--ry'); pop.style.removeProperty('--rx');
+    });
   });
 
 })();
