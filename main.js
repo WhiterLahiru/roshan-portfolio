@@ -96,6 +96,13 @@
         c.style.transition = ''; c.style.transform = '';
       });
     });
+    /* hero: the warm light on the portrait follows the pointer */
+    var hero = $('.hero'), light = $('.shot-light');
+    if (hero && light) hero.addEventListener('mousemove', function (e) {
+      var r = light.getBoundingClientRect();
+      light.style.setProperty('--lx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      light.style.setProperty('--ly', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
     $$('.mag').forEach(function (b) {
       b.addEventListener('mousemove', function (e) {
         var r = b.getBoundingClientRect();
