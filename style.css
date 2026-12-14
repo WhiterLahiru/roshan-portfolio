@@ -438,7 +438,7 @@ nav a:not(.btn)::after,.eyebrow span,.section-eyebrow::before{background:var(--y
 .wk{overflow:hidden}
 .wk:hover .wk-bg,.wk:focus-visible .wk-bg{transform:scale(1.06)}
 
-/* ===== Hero: black studio portrait with print crop marks =====
+/* ===== Hero: black studio portrait with a yellow bar =====
    The photo's background is pure black, so the hero is pure black too and the photo has no visible edge. */
 .hero{background:#000;color:#fff}
 .hero .eyebrow{color:rgba(255,255,255,.72)}
@@ -462,33 +462,31 @@ body:not(.loading) .shot-photo{opacity:1;transform:none}
 .shot-photo img{display:block;width:100%;height:100%;object-fit:cover}
 /* warm studio light: only tints the lit skin, follows the pointer on desktop */
 .shot-light{position:absolute;inset:0;mix-blend-mode:overlay;background:radial-gradient(circle at var(--lx,80%) var(--ly,40%),rgba(255,176,84,.5),rgba(255,176,84,.12) 28%,transparent 46%)}
-/* crop marks */
-.panel{position:absolute;left:24px;right:9px;top:92px;bottom:44px;opacity:0;transition:opacity 1s var(--ease) 1.7s}
-body:not(.loading) .panel{opacity:1}
-.crop{position:absolute;width:18px;height:18px;border:0 solid var(--yellow)}
-.crop.tl{left:-9px;top:-9px;border-width:2px 0 0 2px}
-.crop.tr{right:-9px;top:-9px;border-width:2px 2px 0 0}
-.crop.bl{left:-9px;bottom:-9px;border-width:0 0 2px 2px}
-.crop.br{right:-9px;bottom:-9px;border-width:0 2px 2px 0}
-.reg{position:absolute;left:50%;top:-12px;width:24px;height:24px;margin-left:-12px;padding:2px;background:#000;fill:none;stroke:var(--yellow);stroke-width:1.2}
-.sig{position:absolute;left:48px;right:33px;bottom:66px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.script{display:block;font-weight:800;font-style:italic;font-size:44px;letter-spacing:-.04em;line-height:.9;color:#fff}
-.role{display:block;margin-top:12px;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.01em;white-space:nowrap;color:var(--yellow)}
-.traits{display:flex;gap:14px;padding-bottom:1px}
-.traits li{font-size:10.5px;font-weight:700;letter-spacing:.1em;line-height:1.2;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.78)}
-.traits li::before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;border-radius:50%;background:var(--yellow);vertical-align:.14em}
+/* yellow bar on the right edge, with three words and the four print inks */
+.spine{position:absolute;right:0;top:92px;bottom:44px;width:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px 0;background:var(--grad-v);color:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform 1.2s var(--out) 1.3s}
+body:not(.loading) .spine{transform:none}
+.traits{display:flex;align-items:center;gap:16px;margin:auto 0;writing-mode:vertical-rl;transform:rotate(180deg)}
+.traits li{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:700;line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.traits li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.inks{display:grid;gap:5px}
+.inks i{width:9px;height:9px;border-radius:50%;background:#00a5d9}
+.inks i:nth-child(2){background:#d9127d}.inks i:nth-child(3){background:#fff200;box-shadow:0 0 0 1px rgba(26,26,23,.5)}.inks i:nth-child(4){background:var(--ink)}
+.sig{position:absolute;left:48px;bottom:66px}
+.script{display:block;word-spacing:.1em;font-weight:800;font-style:italic;font-size:44px;letter-spacing:-.04em;line-height:.9;color:#fff}
+.role{display:block;margin-top:12px;font-size:calc(13px + 1pt);font-weight:500;line-height:1.35;letter-spacing:.01em;white-space:nowrap;color:var(--yellow)}
 @media(min-width:1001px){.hero-inner{flex:none;width:min(1080px,100% - 40px)}.hero-inner .hero-grid{width:100%}}
 @media(min-width:1001px){.hero-copy{max-width:484px}.hero h1{font-size:72px}.hero .stat{padding:0 24px}.hero .stat:first-child{padding-left:0}}
-@media(min-width:1001px) and (max-width:1120px){.hero h1{font-size:64px}.shot{width:500px}.sig{right:22px}.role{font-size:12px}.traits{gap:10px}.traits li{font-size:9.5px;letter-spacing:.08em}}
+@media(min-width:1001px) and (max-width:1120px){.hero h1{font-size:64px}.shot{width:500px}.spine{width:36px}.role{font-size:calc(12px + 1pt)}}
 @media(max-width:1000px){
   .shot{position:relative;inset:auto;width:min(600px,100% - 40px);height:min(660px,128vw);margin:0 auto}
-  .shot-photo{right:50%;height:96%;translate:50% 0}
-  .panel{left:9px;top:16px;bottom:30px}
-  .sig{left:26px;right:26px;bottom:48px}
+  .shot-photo{right:50%;margin-right:22px;height:96%;translate:50% 0}
+  .spine{top:16px;bottom:30px}
+  .sig{left:26px;bottom:48px}
 }
 @media(max-width:560px){
   .shot{width:calc(100% - 32px)}
+  .spine{width:36px}
   .script{font-size:38px}
-  .sig{flex-direction:column;align-items:flex-start;gap:12px}
-  .traits{gap:12px}.traits li{font-size:9.5px;letter-spacing:.08em}
+  .sig{text-shadow:0 0 12px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.7)}
+  .traits,.traits li{gap:13px}.traits li{font-size:11px}
 }
