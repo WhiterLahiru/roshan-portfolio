@@ -471,7 +471,7 @@ body:not(.loading) .spine{transform:none}
 .inks i{width:9px;height:9px;border-radius:50%;background:#00a5d9}
 .inks i:nth-child(2){background:#d9127d}.inks i:nth-child(3){background:#fff200;box-shadow:0 0 0 1px rgba(26,26,23,.5)}.inks i:nth-child(4){background:var(--ink)}
 .sig{position:absolute;left:48px;bottom:66px}
-.script{display:block;word-spacing:.1em;font-weight:800;font-style:italic;font-size:44px;letter-spacing:-.04em;line-height:.9;color:#fff}
+.script{display:block;word-spacing:.04em;font-weight:800;font-style:italic;font-size:44px;letter-spacing:-.005em;line-height:1;color:#fff}
 .role{display:block;margin-top:12px;font-size:calc(13px + 1pt);font-weight:500;line-height:1.35;letter-spacing:.01em;white-space:nowrap;color:var(--yellow)}
 @media(min-width:1001px){.hero-inner{flex:none;width:min(1080px,100% - 40px)}.hero-inner .hero-grid{width:100%}}
 @media(min-width:1001px){.hero-copy{max-width:484px}.hero h1{font-size:72px}.hero .stat{gap:11px;padding:0 16px}.hero .stat:first-child{padding-left:0}}
