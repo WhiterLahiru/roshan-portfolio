@@ -82,7 +82,7 @@ nav a.nav-page.on{background:var(--ink);color:#fff}
 .hero-grid{position:relative;z-index:2;padding:130px 0 70px}
 .hero-copy{max-width:580px}
 .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#686b60;margin-bottom:18px}
-.eyebrow span{width:28px;height:1px;background:var(--yellow);flex:none}
+.eyebrow span{width:28px;height:2px;background:var(--yellow);flex:none}
 .hero h1{font-size:clamp(42px,6vw,80px);line-height:1.02;letter-spacing:-.04em}
 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .ln>span{display:block;transform:translateY(110%) rotate(3deg);transform-origin:left bottom;transition:transform 1.1s var(--out) var(--d,0s)}
@@ -237,11 +237,10 @@ body:not(.loading) .r-in{opacity:1;transform:none}
 /* One shared heading system for every content section. */
 .section-head{max-width:720px;margin-bottom:44px}
 .section-head .section-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:11px;font-weight:700;line-height:1.65;letter-spacing:.14em;text-transform:uppercase;color:#686b60}
-.section-eyebrow::before{content:"";width:28px;height:1px;flex:none;background:var(--yellow)}
+.section-eyebrow::before{content:"";width:28px;height:2px;flex:none;background:var(--ink)} /* ink on light sections; products.css makes it yellow on the dark band */
 .section-head h2{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.035em;font-weight:800;margin:0}
 .section-head .section-subtitle{max-width:600px;margin:18px 0 0;font-size:15px;line-height:1.75;font-weight:400;color:#6b6d63}
 .dark .section-eyebrow,.dark .section-subtitle{color:#3b3626}
-.dark .section-eyebrow::before{background:var(--ink)}
 @media(max-width:700px){.section-head{margin-bottom:30px}}
 
 .q{border-bottom:1px solid #e6dcb5}
@@ -397,7 +396,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .pre-logo i,.cmyk i,.logo i,#totop,.q button::after,.work figcaption,nav a.nav-page,
 #industries .ic,#why .benefit-icon,#process .steps li::before,.x:hover{background:var(--yellow)}
 nav a.nav-page:hover,nav a.nav-page.on{background:var(--ink)}
-nav a:not(.btn)::after,.eyebrow span,.section-eyebrow::before{background:var(--yellow)}
+nav a:not(.btn)::after,.eyebrow span{background:var(--yellow)}
 #why .benefit-icon .icon-detail{stroke:var(--yellow)}
 #why .benefit-icon .icon-cutout{fill:var(--yellow)}
 .svc{border-top:0;box-shadow:inset 0 5px 0 0 var(--yellow)}
@@ -475,7 +474,7 @@ body:not(.loading) .spine{transform:none}
 .script{display:block;word-spacing:.1em;font-weight:800;font-style:italic;font-size:44px;letter-spacing:-.04em;line-height:.9;color:#fff}
 .role{display:block;margin-top:12px;font-size:calc(13px + 1pt);font-weight:500;line-height:1.35;letter-spacing:.01em;white-space:nowrap;color:var(--yellow)}
 @media(min-width:1001px){.hero-inner{flex:none;width:min(1080px,100% - 40px)}.hero-inner .hero-grid{width:100%}}
-@media(min-width:1001px){.hero-copy{max-width:484px}.hero h1{font-size:72px}.hero .stat{padding:0 24px}.hero .stat:first-child{padding-left:0}}
+@media(min-width:1001px){.hero-copy{max-width:484px}.hero h1{font-size:72px}.hero .stat{gap:11px;padding:0 16px}.hero .stat:first-child{padding-left:0}}
 @media(min-width:1001px) and (max-width:1120px){.hero h1{font-size:64px}.shot{width:500px}.spine{width:36px}.role{font-size:calc(12px + 1pt)}}
 @media(max-width:1000px){
   .shot{position:relative;inset:auto;width:min(600px,100% - 40px);height:min(660px,128vw);margin:0 auto}

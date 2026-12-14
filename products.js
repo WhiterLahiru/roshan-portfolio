@@ -18,9 +18,7 @@
     b.className = 'chip' + (n ? '' : ' none');
     b.dataset.cat = c.key;
     b.setAttribute('role', 'tab');
-    b.innerHTML = '<span></span><i></i>';
-    b.firstChild.textContent = c.name;
-    b.lastChild.textContent = n;
+    b.textContent = c.name;
     b.addEventListener('click', function () { setCat(c.key, true); });
     chips.appendChild(b);
   });
@@ -83,8 +81,8 @@
     grid.innerHTML = '';
     visible.forEach(function (p, i) { grid.appendChild(card(p, i)); });
     $('#empty').hidden = visible.length > 0;
-    var where = state.cat === 'all' ? '' : ' in ' + catName[state.cat];
-    $('#count').textContent = 'Showing ' + visible.length + ' of ' + PRODUCTS.length + ' projects' + where + (q ? ' matching “' + state.q.trim() + '”' : '');
+    var what = state.cat === 'all' ? (q ? 'projects' : 'all projects') : catName[state.cat] + ' projects';
+    $('#count').textContent = (visible.length ? 'Showing ' : 'No ') + what + (q ? ' matching “' + state.q.trim() + '”' : '') + (visible.length || q ? '' : ' yet');
   }
 
   $('#q').addEventListener('input', function () { state.q = this.value; render(); });
@@ -95,6 +93,17 @@
 
   /* ===== Header: mobile menu, hide on scroll, back to top ===== */
   var nav = $('#nav'), burger = $('#burger'), header = $('#header'), totop = $('#totop'), lastY = 0;
+  /* "Scroll for more" cue: stays at the bottom of the screen through the case studies,
+     and leaves once the designs below come into view */
+  var cue = $('#cue'), listSec = $('#case-studies'), moreSec = $('#more');
+  function showCue() {
+    var vh = innerHeight;
+    cue.classList.toggle('show', listSec.getBoundingClientRect().top < vh * 0.6 && moreSec.getBoundingClientRect().top > vh - 140);
+  }
+  addEventListener('scroll', showCue, { passive: true });
+  addEventListener('resize', showCue);
+  new ResizeObserver(showCue).observe(listSec); /* filters change the section height */
+
   function menu(open) {
     nav.classList.toggle('open', open);
     burger.classList.toggle('open', open);
