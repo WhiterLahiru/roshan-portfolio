@@ -471,15 +471,15 @@ body:not(.loading) .panel{opacity:1}
 .crop.bl{left:-9px;bottom:-9px;border-width:0 0 2px 2px}
 .crop.br{right:-9px;bottom:-9px;border-width:0 2px 2px 0}
 .reg{position:absolute;left:50%;top:-12px;width:24px;height:24px;margin-left:-12px;padding:2px;background:#000;fill:none;stroke:var(--yellow);stroke-width:1.2}
-.sig{position:absolute;left:48px;right:33px;bottom:66px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.sig{position:absolute;left:48px;right:33px;bottom:66px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .script{display:block;font-weight:800;font-style:italic;font-size:44px;letter-spacing:-.04em;line-height:.9;color:#fff}
 .role{display:block;margin-top:12px;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.01em;white-space:nowrap;color:var(--yellow)}
-.sig ul{display:flex;gap:16px}
-.sig li{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.78)}
-.sig li::before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;border-radius:50%;background:var(--yellow);vertical-align:.14em}
+.traits{display:flex;gap:14px;padding-bottom:1px}
+.traits li{font-size:10.5px;font-weight:700;letter-spacing:.1em;line-height:1.2;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.78)}
+.traits li::before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;border-radius:50%;background:var(--yellow);vertical-align:.14em}
 @media(min-width:1001px){.hero-inner{flex:none;width:min(1080px,100% - 40px)}.hero-inner .hero-grid{width:100%}}
 @media(min-width:1001px){.hero-copy{max-width:484px}.hero h1{font-size:72px}.hero .stat{padding:0 24px}.hero .stat:first-child{padding-left:0}}
-@media(min-width:1001px) and (max-width:1120px){.hero h1{font-size:64px}.shot{width:500px}.sig{flex-direction:column;align-items:flex-start;gap:14px}}
+@media(min-width:1001px) and (max-width:1120px){.hero h1{font-size:64px}.shot{width:500px}.sig{right:22px}.role{font-size:12px}.traits{gap:10px}.traits li{font-size:9.5px;letter-spacing:.08em}}
 @media(max-width:1000px){
   .shot{position:relative;inset:auto;width:min(600px,100% - 40px);height:min(660px,128vw);margin:0 auto}
   .shot-photo{right:50%;height:96%;translate:50% 0}
@@ -488,7 +488,7 @@ body:not(.loading) .panel{opacity:1}
 }
 @media(max-width:560px){
   .shot{width:calc(100% - 32px)}
-  .sig{flex-direction:column;align-items:flex-start;gap:10px}
   .script{font-size:38px}
-  .sig ul{gap:12px}.sig li{font-size:9.5px;letter-spacing:.08em}
+  .sig{flex-direction:column;align-items:flex-start;gap:12px}
+  .traits{gap:12px}.traits li{font-size:9.5px;letter-spacing:.08em}
 }
